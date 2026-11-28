@@ -346,6 +346,21 @@
   .notice { margin: 0; font-size: 14px; color: var(--muted); text-align: center; line-height: 1.6; word-break: keep-all; }
   .toast { position: fixed; left: 50%; bottom: calc(32px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--raise); border: 1px solid var(--line2);
     color: var(--text); padding: 12px 16px; border-radius: 12px; z-index: 200; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.4); white-space: nowrap; }
+
+  /* ===== 혼자 하기 ===== */
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stile { display: flex; align-items: center; gap: 12px; padding: calc(12px * var(--k)) 12px; min-height: max(48px, calc(64px * var(--k)));
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-align: left; font: inherit;
+    transition: background-color .12s var(--ease), transform .12s var(--ease); }
+  .stile:active { background: var(--raise); transform: scale(.98); }
+  .stile .si { flex: none; display: flex; }
+  .stile .st { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .stile .sn { font-family: var(--f-title); font-size: max(15px, calc(17px * var(--k))); line-height: 1.15; }
+  .stile .sb { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .stile .sb.has { color: var(--sub); }
+  .best { font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .best b { font-weight: 600; color: var(--text); }
+  .newbest { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 6px; background: rgba(255,213,94,.14); color: var(--gold); }
 </style>
 </head>
 <body>
@@ -376,6 +391,7 @@ const I = {
   plus: '<path d="M12 4v16M4 12h16"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   play: '<path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/>',
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/>',
   people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2 .8 3.5 2.8 3.5 5.7"/>',
   down: '<path d="M12 4v15M6 13l6 6 6-6"/>',
   up: '<path d="M12 20V5M6 11l6-6 6 6"/>',
@@ -958,18 +974,19 @@ function showHome() {
   G = null;
   if (ON) onlineStop();
   render(`
-    <div class="title-head"><div class="px">2–8명 · 미니게임 ${GAMES.length}종 · 꼴찌는 룰렛</div><h1><em>벌칙</em> 게임<br>파티</h1></div>
+    <div class="title-head"><div class="px">1–8명 · 미니게임 ${GAMES.length}종 · 꼴찌는 룰렛</div><h1><em>벌칙</em> 게임<br>파티</h1></div>
     <div class="scene" aria-hidden="true">
       <div class="sun"><i style="top:104px;height:5px"></i><i style="top:120px;height:7px"></i><i style="top:138px;height:9px"></i><i style="top:158px;height:12px"></i></div>
       <div class="horizon"></div><div class="grid"></div>
     </div>
     <div class="btns" style="margin-top:0">
       <button type="button" class="btn btn-p" id="online">${svg(I.wifi, 22)} 온라인 방 만들기</button>
-      <button type="button" class="btn btn-s" id="local">${svg(I.people, 20)} 한 폰으로 하기</button>
+      <div class="row2"><button type="button" class="btn btn-s" id="local">${svg(I.people, 20)} 한 폰으로</button><button type="button" class="btn btn-s" id="solo">${svg(I.person, 20)} 혼자 하기</button></div>
       <a class="link" href="star-dodge.html">${svg(I.dodge, 16, 1.5)} 클래식 모드 · 별똥별 피하기</a>
     </div>`);
   $('#online').onclick = () => { initAudio(); showOnlineEntry(null); };
   $('#local').onclick = () => { initAudio(); showSetup(); };
+  $('#solo').onclick = () => { initAudio(); showSolo(); };
 }
 
 // =====================================================================
@@ -1317,6 +1334,84 @@ function showFinal() {
       btn.disabled = false;
     }, 4600);
   };
+}
+
+// =====================================================================
+//  혼자 하기 — 미니게임을 골라 혼자 연습하고 게임마다 최고 기록을 남김
+// =====================================================================
+const soloBest = () => { const b = store.get('soloBest', {}); return b && typeof b === 'object' ? b : {}; };
+
+function showSolo() {
+  const best = soloBest();
+  render(`
+    <div class="topbar"><button type="button" class="icon-btn" id="back" aria-label="뒤로">${svg(I.back, 20, 2)}</button><span class="px">혼자 하기</span><span class="sp44"></span></div>
+    <p class="notice">게임을 골라 최고 기록에 도전하세요</p>
+    <div class="sgrid" id="sg">${GAMES.map(g => {
+      const b = best[g.id];
+      return `<button type="button" class="stile" data-id="${g.id}"><span class="si" style="color:${g.color}">${svg(g.icon, 22, 1.5)}</span>
+        <span class="st"><span class="sn">${g.name}</span><span class="sb ${b ? 'has' : ''}">${b ? '최고 ' + esc(b.label) : '기록 없음'}</span></span></button>`;
+    }).join('')}</div>`);
+  $('#back').onclick = showHome;
+  $('#sg').addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'); if (b) showSoloIntro(gameById(b.dataset.id));
+  });
+}
+
+function showSoloIntro(g) {
+  const b = soloBest()[g.id];
+  render(`
+    <div class="topbar"><button type="button" class="icon-btn" id="back" aria-label="게임 목록">${svg(I.back, 20, 2)}</button><span class="px">혼자 하기</span><span class="sp44"></span></div>
+    <div class="turn">
+      <div class="bigicon" style="color:${g.color}">${svg(g.icon, 56, 1.5)}</div>
+      <div class="ttl" style="font-size:calc(44px * var(--k))">${g.name}</div>
+      <p class="desc">${g.desc}</p>
+      <span class="pill">${g.higherBetter ? '높을수록 좋아요' : '낮을수록 좋아요'}</span>
+      <span class="best">${b ? `최고 기록 <b>${esc(b.label)}</b>` : '아직 기록이 없어요'}</span>
+      <div class="cd idle" id="cd"><span>3</span></div>
+    </div>
+    <div class="btns"><button type="button" class="btn btn-p" id="go">시작 ${svg(I.play, 18)}</button></div>`);
+  $('#back').onclick = showSolo;
+  $('#go').onclick = () => {
+    initAudio();
+    const btn = $('#go'), cd = $('#cd'), num = cd.querySelector('span');
+    btn.disabled = true; $('#back').disabled = true; cd.classList.remove('idle');
+    let c = 3;
+    const tick = () => {
+      if (!cd.isConnected) return;
+      num.textContent = c === 0 ? '시작' : c;
+      if (c === 0) num.style.fontSize = 'calc(56px * var(--k))';
+      num.classList.remove('popn'); void num.offsetWidth; num.classList.add('popn');
+      if (c === 0) {
+        beep(880, 0.18, 'square', 0.1);
+        setTimeout(() => {
+          if (!cd.isConnected) return;
+          const name = cleanName(store.get('pgpName', '')) || '나';
+          runMiniGame(g, { name, color: PC[1], round: '연습' }, (value, label) => showSoloResult(g, value, label));
+        }, 450);
+        return;
+      }
+      beep(440, 0.1, 'square', 0.07); c--;
+      setTimeout(tick, 700);
+    };
+    tick();
+  };
+}
+
+function showSoloResult(g, value, label) {
+  const all = soloBest(), prev = all[g.id];
+  const isNew = !prev || (g.higherBetter ? value > prev.value : value < prev.value);
+  if (isNew) { all[g.id] = { value, label }; store.set('soloBest', all); }
+  render(`
+    <div class="topbar"><button type="button" class="icon-btn" id="back" aria-label="게임 목록">${svg(I.back, 20, 2)}</button><span class="px">혼자 하기</span><span class="sp44"></span></div>
+    <div class="turn mid">
+      <div class="label-y">${g.name}</div>
+      <div class="recbig">${esc(label)}</div>
+      ${isNew ? `<span class="newbest">${prev ? '새 최고 기록' : '첫 기록'}</span>` : `<span class="best">최고 기록 <b>${esc(prev.label)}</b></span>`}
+    </div>
+    <div class="row2"><button type="button" class="btn btn-s" id="list">게임 목록</button><button type="button" class="btn btn-p" id="again">다시 하기</button></div>`);
+  $('#back').onclick = showSolo;
+  $('#list').onclick = showSolo;
+  $('#again').onclick = () => showSoloIntro(g);
 }
 
 // =====================================================================
