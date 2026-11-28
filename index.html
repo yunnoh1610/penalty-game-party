@@ -299,6 +299,47 @@
   .mq { font-family: var(--f-num); font-size: min(96px, 12dvh); line-height: 1; color: #fff; margin: auto 0; text-shadow: 0 0 18px rgba(62,240,255,.5); }
   .numopts button { font-family: var(--f-num); font-size: 44px; font-weight: 400; }
 
+  /* ===== 설정·대기실 압축 배치 ===== */
+  .cpanel { padding: calc(12px * var(--k)) 14px; gap: calc(10px * var(--k)); }
+  .panel h2 { font-size: max(16px, calc(20px * var(--k))); }
+  .srow { display: flex; align-items: center; gap: 10px; }
+  .slab { width: 62px; flex: none; font-family: var(--f-title); font-size: max(14px, calc(16px * var(--k))); color: #fff; }
+  .sgrow { flex: 1; min-width: 0; }
+  .optn { height: max(32px, calc(46px * var(--k))); font-size: 26px; }
+  .mode { height: max(34px, calc(48px * var(--k))); font-size: 15px; }
+  .ggrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .gtile { height: max(40px, calc(60px * var(--k))); padding: 2px; gap: 3px; font-size: 10px; line-height: 1.1; letter-spacing: -.3px; word-break: keep-all; }
+  .pchip, .addchip { min-height: max(32px, calc(42px * var(--k))); }
+  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pgrid .pchip { min-width: 0; padding: 0 0 0 8px; gap: 4px; }
+  .pgrid .pchip .x { width: 24px; }
+  .ph .textbtn:disabled { opacity: .35; }
+  .pchip input { width: 4.2em; font-size: 15px; padding: 4px 0; }
+  .pgrid .pchip input { width: auto; flex: 1; min-width: 0; font-size: 14px; }
+  .penbtn { flex-direction: row; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--text); font: inherit; }
+  .penbtn:active { border-color: var(--cyan); }
+  .pbl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pbl .sumline { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chev { color: var(--muted); display: flex; flex: none; }
+  .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(10,6,32,.97); display: flex; justify-content: center; }
+  .sheet-in { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; gap: 14px;
+    padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); }
+  .sheet-list { flex: 1; min-height: 0; overflow-y: auto; }
+  .codep { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .codep .roomcode { font-size: calc(46px * var(--k)); letter-spacing: 4px; text-align: left; }
+  .codep .invlink { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; max-width: 100%; }
+  .codel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .sharebtn { width: auto; flex: none; padding: 0 16px; }
+  .lchip { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 10px; min-height: max(30px, calc(42px * var(--k))); border: 2px solid; border-radius: 4px; font-weight: 600; font-size: 15px; max-width: 100%; }
+  .lchip .lnm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .lchip .x { width: 30px; height: 34px; background: transparent; border: 0; color: var(--muted); display: flex; align-items: center; justify-content: center; flex: none; }
+  .lchip .dot { margin-right: 6px; }
+  .lchip .badge { padding: 3px 4px; }
+  .tight .gtile { font-size: 0; gap: 0; height: max(34px, calc(60px * var(--k))); }
+  .tight .gtile svg { width: 22px; height: 22px; }
+  .tight .codep .invlink { display: none; }
+  .gicons { display: flex; flex-wrap: wrap; gap: 6px; color: var(--cyan); }
+
   /* ===== 온라인 ===== */
   .roomcode { font-family: var(--f-num); font-size: calc(64px * var(--k)); line-height: 1; color: var(--yellow); letter-spacing: 6px; text-shadow: 0 0 18px rgba(255,228,94,.6); text-align: center; }
   .invlink { font-size: 13px; color: var(--muted); word-break: break-all; text-align: center; user-select: all; -webkit-user-select: all; }
@@ -362,6 +403,7 @@ const I = {
   stack: '<rect x="3" y="15.5" width="18" height="5.5"/><rect x="5.5" y="9" width="13" height="5.5"/><rect x="8" y="2.5" width="8" height="5.5"/>',
   dodge: '<path d="M15 3l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3L10.2 6.5l3.3-.5z"/><path d="M3 21l7-7M7 21l3-3M3 17l3-3"/>',
   wifi: '<path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
   share: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
   mole: '<path d="M6 17v-4a6 6 0 0 1 12 0v4"/><path d="M3 20h18"/><path d="M10 12h.01M14 12h.01"/>',
   simon: '<path d="M12 3a9 9 0 0 0-9 9h9z"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/><path d="M3 12a9 9 0 0 0 9 9v-9z"/><path d="M21 12a9 9 0 0 1-9 9v-9z"/>',
@@ -887,19 +929,26 @@ function render(html, fit = true) {
 // 내용이 화면보다 길면 큰 요소들의 배율(--k)을 줄여서 딱 맞춤
 function fitScreen() {
   app.style.setProperty('--k', '1');
+  app.classList.remove('tight');
   if (!app.classList.contains('fit')) return;
   const H = window.innerHeight;
   let k = 1;
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 14; i++) {
     const h = app.scrollHeight;
     if (h <= H) break;
-    k = Math.max(0.5, k * Math.pow((H - 2) / h, 1.3));
+    k = Math.max(0.4, k * Math.pow((H - 2) / h, 1.3));
     app.style.setProperty('--k', k.toFixed(3));
-    if (k === 0.5) break;
+    // 많이 줄여야 하면 부가 정보(타일 글자, 초대 주소 줄)를 숨겨서 공간 확보
+    if (k < 0.62) app.classList.add('tight');
+    if (k === 0.4) break;
   }
 }
 let fitT = null;
-window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitScreen, 120); });
+window.addEventListener('resize', () => {
+  const el = document.activeElement;
+  if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) return;
+  clearTimeout(fitT); fitT = setTimeout(fitScreen, 120);
+});
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
 const nameTag = pi => `<span class="sq" style="background:${PC[pi]}"></span>${esc(G.players[pi])}`;
 function partyTop() {
@@ -947,21 +996,24 @@ function showHome() {
 // =====================================================================
 //  02 게임 설정
 // =====================================================================
-// 라운드 수 · 벌칙 대상 · 미니게임 · 벌칙 목록 패널 (한 폰 설정과 온라인 대기실이 같이 씀)
+// 라운드 수 · 벌칙 대상 · 미니게임 · 벌칙 목록(요약) 패널 — 한 폰 설정 화면과 방장 설정 시트가 같이 씀
 function settingsHTML() {
   return `
-    <section class="panel"><h2>라운드 수</h2>
-      <div class="grid4b" id="rounds">${[3, 5, 7, 10].map(n => `<button type="button" class="optn" data-v="${n}">${n}</button>`).join('')}</div></section>
-    <section class="panel"><h2>벌칙 받을 사람</h2>
-      <div class="row2" id="mode"><button type="button" class="mode" data-v="lowest">${svg(I.down, 18, 2.4)}최종 꼴찌</button><button type="button" class="mode" data-v="highest">${svg(I.up, 18, 2.4)}최종 1등</button></div></section>
-    <section class="panel"><div class="ph"><h2>미니게임</h2><span class="count" id="gc"></span></div>
-      <div class="grid4b" id="games">${GAMES.map(g => `<button type="button" class="gtile" data-v="${g.id}"><span class="gi">${svg(g.icon, 24)}</span>${g.short}</button>`).join('')}</div></section>
-    <section class="panel"><div class="ph"><h2>벌칙 목록</h2><button type="button" class="textbtn" id="addPen">+ 벌칙 추가</button></div><div class="penlist" id="pens"></div></section>`;
+    <section class="panel cpanel">
+      <div class="srow"><span class="slab">라운드</span><div class="grid4b sgrow" id="rounds">${[3, 5, 7, 10].map(n => `<button type="button" class="optn" data-v="${n}">${n}</button>`).join('')}</div></div>
+      <div class="srow"><span class="slab">벌칙 대상</span><div class="row2 sgrow" id="mode"><button type="button" class="mode" data-v="lowest">${svg(I.down, 16, 2.4)}최종 꼴찌</button><button type="button" class="mode" data-v="highest">${svg(I.up, 16, 2.4)}최종 1등</button></div></div>
+    </section>
+    <section class="panel cpanel"><div class="ph"><h2>미니게임</h2><span class="count" id="gc"></span></div>
+      <div class="ggrid" id="games">${GAMES.map(g => `<button type="button" class="gtile" data-v="${g.id}" aria-label="${g.name}"><span class="gi">${svg(g.icon, 20)}</span>${g.short}</button>`).join('')}</div></section>
+    <button type="button" class="panel cpanel penbtn" id="penBtn"><span class="pbl"><h2>벌칙 목록</h2><span class="sumline" id="penSum"></span></span>
+      <span class="count" id="penCnt"></span><span class="chev">${svg(I.right, 18, 2.4)}</span></button>`;
 }
+const cleanPens = list => list.map(x => String(x).trim()).filter(Boolean);
 
-function bindSettings(s, onChange = () => {}) {
+function bindSettings(s, onChange = () => {}, root = app) {
+  const q = sel => root.querySelector(sel);
   const seg = (id, get, set) => {
-    const el = $(id);
+    const el = q(id);
     const sync = () => el.querySelectorAll('button').forEach(b => { const on = b.dataset.v === String(get()); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { set(b.dataset.v); sync(); onChange(); } });
     sync();
@@ -969,10 +1021,10 @@ function bindSettings(s, onChange = () => {}) {
   seg('#rounds', () => s.rounds, v => { s.rounds = +v; });
   seg('#mode', () => s.mode, v => { s.mode = v; });
 
-  const gEl = $('#games');
+  const gEl = q('#games');
   const syncGames = () => {
     gEl.querySelectorAll('button').forEach(b => { const on = s.games.includes(b.dataset.v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    $('#gc').textContent = `${s.games.length} / ${GAMES.length}`;
+    q('#gc').textContent = `${s.games.length} / ${GAMES.length}`;
   };
   gEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -983,48 +1035,103 @@ function bindSettings(s, onChange = () => {}) {
   });
   syncGames();
 
-  const pens = $('#pens');
-  function drawPens() {
+  const penSum = () => {
+    const list = cleanPens(s.penalties);
+    q('#penCnt').textContent = list.length + '개';
+    q('#penSum').textContent = list.join(' · ') || '벌칙을 추가해 주세요';
+  };
+  penSum();
+  q('#penBtn').onclick = () => openPenaltySheet(s, () => { penSum(); onChange(); });
+}
+
+// 벌칙 목록 편집 시트 (목록이 길면 시트 안에서만 스크롤)
+function openPenaltySheet(s, onClose) {
+  const sh = document.createElement('div');
+  sh.className = 'sheet';
+  sh.innerHTML = `<div class="sheet-in">
+      <div class="topbar"><span class="sp44"></span><span class="px">PENALTY</span><span class="sp44"></span></div>
+      <div class="ph"><h2 class="ttl" style="margin:0;font-size:24px;color:#fff">벌칙 목록</h2><button type="button" class="textbtn" id="addPen">+ 벌칙 추가</button></div>
+      <div class="penlist sheet-list" id="pens"></div>
+      <button type="button" class="btn btn-p" id="done">완료</button></div>`;
+  document.body.insertBefore(sh, document.querySelector('.scan'));
+  const pens = sh.querySelector('#pens');
+  const draw = () => {
     pens.innerHTML = s.penalties.map((p, i) => `<div class="penrow"><span class="no">${String(i + 1).padStart(2, '0')}</span><input maxlength="30" data-i="${i}" value="${esc(p)}" placeholder="벌칙 내용" aria-label="벌칙 ${i + 1}"><button type="button" class="x" data-del="${i}" aria-label="벌칙 ${i + 1} 삭제">${svg(I.x, 16, 2.2)}</button></div>`).join('');
-  }
+  };
   pens.addEventListener('input', e => { if (e.target.dataset.i != null) s.penalties[+e.target.dataset.i] = e.target.value; });
-  pens.addEventListener('change', () => onChange());
   pens.addEventListener('click', e => {
     const d = e.target.closest('[data-del]'); if (!d) return;
     s.penalties.splice(+d.dataset.del, 1);
     if (!s.penalties.length) s.penalties.push('');
-    drawPens(); onChange();
+    draw();
   });
-  $('#addPen').onclick = () => { s.penalties.push(''); drawPens(); const ins = pens.querySelectorAll('input'); ins[ins.length - 1].focus(); };
-  drawPens();
+  sh.querySelector('#addPen').onclick = () => {
+    s.penalties.push(''); draw();
+    const ins = pens.querySelectorAll('input'); ins[ins.length - 1].focus();
+    pens.scrollTop = pens.scrollHeight;
+  };
+  sh.querySelector('#done').onclick = () => {
+    const list = cleanPens(s.penalties);
+    if (!list.length) toast('벌칙이 없어서 기본 벌칙으로 채웠어요');
+    s.penalties = list.length ? list : DEFAULT_PENALTIES.slice();
+    sh.remove(); onClose(); fitScreen();
+  };
+  draw();
+}
+
+// 방장용 게임 설정 시트 (대기실에서 엶)
+function openSettingsSheet(onChange, onClose) {
+  const sh = document.createElement('div');
+  sh.className = 'sheet';
+  sh.innerHTML = `<div class="sheet-in">
+      <div class="topbar"><span class="sp44"></span><span class="px">SETTINGS</span><span class="sp44"></span></div>
+      ${settingsHTML()}
+      <button type="button" class="btn btn-p" id="done" style="margin-top:auto">완료</button></div>`;
+  document.body.insertBefore(sh, document.querySelector('.scan'));
+  sh.style.setProperty('--k', '1');
+  bindSettings(settings, onChange, sh);
+  sh.querySelector('#done').onclick = () => { sh.remove(); onClose(); };
+}
+
+// 설정 요약 (대기실에서 보여줌)
+function settingsSummaryHTML(cfg, editable) {
+  const games = GAMES.filter(g => (cfg.games || []).includes(g.id));
+  const pens = cfg.penalties || [];
+  const inner = `<span class="pbl"><h2>게임 설정</h2>
+      <span class="sumline">${Number(cfg.rounds) || 0}판 · ${cfg.mode === 'highest' ? '최종 1등' : '최종 꼴찌'} 벌칙 · 벌칙 ${pens.length}개</span>
+      <span class="gicons" aria-label="미니게임 ${games.length}개">${games.map(g => svg(g.icon, 16)).join('')}</span></span>`;
+  return editable
+    ? `<button type="button" class="panel cpanel penbtn" id="editSet">${inner}<span class="count" style="font-size:18px">편집</span><span class="chev">${svg(I.right, 18, 2.4)}</span></button>`
+    : `<section class="panel cpanel penbtn">${inner}</section>`;
 }
 
 function showSetup() {
   const s = settings;
   render(`
     <div class="topbar"><button type="button" class="icon-btn" id="back" aria-label="뒤로">${svg(I.back, 20, 2.4)}</button><span class="px">SETUP</span><span class="sp44"></span></div>
-    <section class="panel"><div class="ph"><h2>참가자</h2><span class="count" id="pc"></span></div><div class="chips" id="plist"></div></section>
+    <section class="panel cpanel"><div class="ph"><h2>참가자 <span class="count" id="pc"></span></h2><button type="button" class="textbtn" id="add">+ 추가</button></div><div class="pgrid" id="plist"></div></section>
     ${settingsHTML()}
-    <button type="button" class="btn btn-p btn-start" id="start" style="margin-top:6px">START ${svg(I.play, 18)}</button>`, false);
+    <button type="button" class="btn btn-p btn-start" id="start" style="margin-top:auto">START ${svg(I.play, 18)}</button>`);
 
-  // 참가자
+  // 참가자 (3열 칩, 이름은 칩 안에서 바로 수정)
   const plist = $('#plist');
   function drawPlayers() {
-    plist.innerHTML = s.players.map((p, i) => `<span class="pchip" style="border-color:${PC[i]}"><span class="sq" style="background:${PC[i]}"></span><input maxlength="8" data-i="${i}" value="${esc(p)}" aria-label="참가자 ${i + 1} 이름"><button type="button" class="x" data-del="${i}" aria-label="참가자 ${i + 1} 삭제" ${s.players.length <= 2 ? 'disabled' : ''}>${svg(I.x, 14, 2.4)}</button></span>`).join('')
-      + (s.players.length < 8 ? `<button type="button" class="addchip" id="add">${svg(I.plus, 14, 3)}추가</button>` : '');
-    $('#pc').textContent = `${s.players.length} / 8`;
+    plist.innerHTML = s.players.map((p, i) => `<span class="pchip" style="border-color:${PC[i]}"><span class="sq" style="background:${PC[i]}"></span><input maxlength="8" data-i="${i}" value="${esc(p)}" aria-label="참가자 ${i + 1} 이름"><button type="button" class="x" data-del="${i}" aria-label="참가자 ${i + 1} 삭제" ${s.players.length <= 2 ? 'disabled' : ''}>${svg(I.x, 12, 2.4)}</button></span>`).join('');
+    $('#pc').textContent = `${s.players.length}/8`;
+    $('#add').disabled = s.players.length >= 8;
+    fitScreen();
   }
   plist.addEventListener('input', e => { if (e.target.dataset.i != null) s.players[+e.target.dataset.i] = e.target.value; });
+  $('#add').onclick = () => {
+    if (s.players.length < 8) { s.players.push('플레이어' + (s.players.length + 1)); drawPlayers(); const ins = plist.querySelectorAll('input'); ins[ins.length - 1].select(); }
+  };
   plist.addEventListener('click', e => {
-    if (e.target.closest('#add')) {
-      if (s.players.length < 8) { s.players.push('플레이어' + (s.players.length + 1)); drawPlayers(); const ins = plist.querySelectorAll('input'); ins[ins.length - 1].select(); }
-      return;
-    }
     const d = e.target.closest('[data-del]');
     if (d && s.players.length > 2) { s.players.splice(+d.dataset.del, 1); drawPlayers(); }
   });
   drawPlayers();
   bindSettings(s);
+  fitScreen();
 
   $('#back').onclick = showHome;
   $('#start').onclick = () => {
@@ -1565,7 +1672,7 @@ function showOnlineEntry(code) {
         <input id="nm" maxlength="8" value="${esc(typeof lastName === 'string' ? lastName : '')}" placeholder="이름 (최대 8자)" aria-label="내 이름" autocomplete="nickname"></div>
       <p class="notice" id="msg"></p>
     </div>
-    <div class="btns"><button type="button" class="btn btn-p" id="go">${isHost ? '방 만들기' : '입장하기'} ${svg(I.play, 18)}</button></div>`, false);
+    <div class="btns"><button type="button" class="btn btn-p" id="go">${isHost ? '방 만들기' : '입장하기'} ${svg(I.play, 18)}</button></div>`);
   $('#back').onclick = () => { setUrlRoom(null); showHome(); };
   const go = async () => {
     const name = cleanName($('#nm').value);
@@ -1611,19 +1718,19 @@ function viewNotIn() {
 
 function viewLobby(s) {
   render(`${onlineTop(s)}
-    <div class="hdr"><span class="sub">WAITING ROOM</span><h1 style="color:var(--cyan);text-shadow:0 0 14px rgba(62,240,255,.7)">LOBBY</h1></div>
-    <section class="panel" style="align-items:center"><span class="px" style="font-size:8px;color:var(--muted)">ROOM CODE</span>
-      <div class="roomcode">${esc(ON.code)}</div><div class="invlink">${esc(inviteUrl(ON.code))}</div>
-      <button type="button" class="btn btn-s" id="share">${svg(I.share, 18)} 초대 링크 보내기</button></section>
-    <section class="panel"><div class="ph"><h2>참가자</h2><span class="count" id="pcnt"></span></div><div class="list" id="plist"></div></section>
-    ${ON.isHost ? settingsHTML() : '<section class="panel" id="sum"></section>'}
+    <section class="panel cpanel codep">
+      <div class="codel"><span class="px" style="font-size:8px;color:var(--muted)">WAITING ROOM · CODE</span>
+        <div class="roomcode">${esc(ON.code)}</div><div class="invlink">${esc(inviteUrl(ON.code))}</div></div>
+      <button type="button" class="btn btn-s sharebtn" id="share">${svg(I.share, 18)} 초대</button>
+    </section>
+    <section class="panel cpanel"><div class="ph"><h2>참가자</h2><span class="count" id="pcnt"></span></div><div class="chips" id="plist"></div></section>
+    <div id="sum"></div>
     ${ON.isHost
-      ? `<button type="button" class="btn btn-p btn-start" id="start">START ${svg(I.play, 18)}</button><p class="notice" id="startMsg"></p>`
-      : '<div class="wait" id="wmsg"></div>'}`, false);
+      ? `<div class="btns"><p class="notice" id="startMsg"></p><button type="button" class="btn btn-p btn-start" id="start">START ${svg(I.play, 18)}</button></div>`
+      : '<div class="wait" id="wmsg"></div>'}`);
   bindOnlineTop();
   $('#share').onclick = shareInvite;
   if (ON.isHost) {
-    bindSettings(settings, () => { store.set('partySettings', settings); ON.state.settings = cleanSettings(settings); debouncedPublish(); });
     $('#start').onclick = hostStartGame;
     $('#plist').addEventListener('click', e => {
       const k = e.target.closest('[data-kick]'); if (!k) return;
@@ -1631,29 +1738,30 @@ function viewLobby(s) {
       if (i > 0 && confirm(`${ON.state.players[i].name} 님을 내보낼까요?`)) { ON.state.players.splice(i, 1); hostPublish(); }
     });
   }
+  const drawSum = cfg => {
+    $('#sum').innerHTML = settingsSummaryHTML(cfg, ON.isHost);
+    if (ON.isHost) $('#editSet').onclick = () => openSettingsSheet(
+      () => { store.set('partySettings', settings); ON.state.settings = cleanSettings(settings); debouncedPublish(); },
+      () => { drawSum(ON.state.settings); fitScreen(); });
+  };
   const upd = st => {
     const list = $('#plist'); if (!list) return;
     const online = st.online || [];
-    list.innerHTML = st.players.map((p, i) => `<div class="prow2"><span class="sq" style="background:${PC[i]}"></span><span class="nm">${esc(p.name)}</span>
+    list.innerHTML = st.players.map((p, i) => `<span class="lchip" style="border-color:${PC[i]}"><span class="sq" style="background:${PC[i]}"></span><span class="lnm">${esc(p.name)}</span>
         ${p.id === st.hostId ? '<span class="badge y">HOST</span>' : ''}${p.id === MY_ID ? '<span class="badge">YOU</span>' : ''}
         <span class="dot ${online.includes(p.id) ? '' : 'off'}" title="${online.includes(p.id) ? '접속 중' : '연결 끊김'}"></span>
-        ${ON.isHost && p.id !== MY_ID ? `<button type="button" class="x" data-kick="${esc(p.id)}" aria-label="${esc(p.name)} 내보내기">${svg(I.x, 14, 2.4)}</button>` : ''}</div>`).join('');
+        ${ON.isHost && p.id !== MY_ID ? `<button type="button" class="x" data-kick="${esc(p.id)}" aria-label="${esc(p.name)} 내보내기">${svg(I.x, 14, 2.4)}</button>` : ''}</span>`).join('');
     $('#pcnt').textContent = st.players.length + ' / 8';
+    drawSum(st.settings || {});
     if (ON.isHost) {
       $('#start').disabled = st.players.length < 2;
-      $('#startMsg').textContent = st.players.length < 2 ? '친구가 1명 이상 들어와야 시작할 수 있어요.' : `${st.players.length}명 준비 완료!`;
+      $('#startMsg').textContent = st.players.length < 2 ? '초대 링크를 보내서 친구를 불러 주세요.' : `${st.players.length}명 준비 완료!`;
     } else {
       const me = st.players.some(p => p.id === MY_ID);
       $('#wmsg').textContent = me ? '방장이 시작하기를 기다리는 중…' : st.players.length >= 8 ? '방이 꽉 찼어요 (최대 8명)' : '입장하는 중…';
-      const cfg = st.settings || {};
-      $('#sum').innerHTML = `<h2>게임 설정</h2>
-        <div class="ph"><span class="muted">라운드</span><span class="count">${Number(cfg.rounds) || 0}판</span></div>
-        <div class="ph"><span class="muted">벌칙 받는 사람</span><span style="font-weight:600;color:var(--pink)">${cfg.mode === 'highest' ? '최종 1등' : '최종 꼴찌'}</span></div>
-        <div class="gsum">${GAMES.filter(g => (cfg.games || []).includes(g.id)).map(g => `<span>${svg(g.icon, 14)}${g.short}</span>`).join('')}</div>
-        <div class="ph"><span class="muted">벌칙</span><span class="count">${(cfg.penalties || []).length}개</span></div>`;
     }
   };
-  upd(s); ON.update = upd;
+  upd(s); ON.update = upd; fitScreen();
 }
 async function shareInvite() {
   const url = inviteUrl(ON.code);
